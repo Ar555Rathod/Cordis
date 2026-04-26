@@ -1,0 +1,41 @@
+{
+  "pipeline": {
+    "fedavg_acc": 0.6372,
+    "post_meta_acc": 0.6127,
+    "post_pers_acc": 0.9931,
+    "ae_recall": 0.81,
+    "pre_pers_acc": 0.6127
+  },
+  "multiseed": {
+    "mean_acc": 63.72,
+    "std_acc": 2.95
+  },
+  "fedavg_vs_fedprox": {
+    "avg_hist": [17.8, 9.7, 36.9, 67.8, 83.6],
+    "prox_hist": [17.8, 12.5, 45.2, 72.4, 88.5]
+  },
+  "dp_tradeoff": {
+    "0.1": 0.1256,
+    "0.5": 0.9123,
+    "1.0": 0.9934,
+    "2.0": 0.7125,
+    "5.0": 0.7680,
+    "10.0": 0.8145,
+    "20.0": 0.8310
+  },
+  "ablation": [
+    {"Model": "CNN Only", "Accuracy (%)": 99.26, "Params": 15365, "FLOPs": 1909632, "Latency (ms)": 5.97},
+    {"Model": "Transformer Only", "Accuracy (%)": 88.72, "Params": 71109, "FLOPs": 8960, "Latency (ms)": 0.03},
+    {"Model": "CNN + Attention (Ours)", "Accuracy (%)": 19.65, "Params": 81861, "FLOPs": 1909632, "Latency (ms)": 5.97},
+    {"Model": "+ FedProx (mu=0.01)", "Accuracy (%)": 10.24, "Params": 81861, "FLOPs": 1909632, "Latency (ms)": 5.97},
+    {"Model": "+ DP (eps=10)", "Accuracy (%)": 28.25, "Params": 81861, "FLOPs": 1909632, "Latency (ms)": 5.97},
+    {"Model": "+ DP (eps=1)", "Accuracy (%)": 99.34, "Params": 81861, "FLOPs": 1909632, "Latency (ms)": 5.97}
+  ],
+  "tinyml": {
+    "params": 81861,
+    "flops": 1909632,
+    "latency_ms": 5.97,
+    "tflite_size_kb": 320.0,
+    "float_size_kb": 480.0
+  }
+}
